@@ -24,13 +24,21 @@ const userSchema=new mongoose.Schema({
 });
 const user=mongoose.model("user",userSchema); //create model which is a class and user is a collection name ..so modelname is same as collection name
 
-    user.findOneAndUpdate({name:"Bruce"},{age:35},{new:true}) //new :true is wriiten that it return modified value
-    .then((res)=>{
-        console.log(res);
-    })
-    .catch((err)=>{
-        console.log(err);
-    });
+  user.deleteOne({name:"bruce"}).then((res)=> {
+    console.log(res);
+  });
+
+
+
+
+
+    // user.findOneAndUpdate({name:"Bruce"},{age:35},{new:true}) //new :true is wriiten that it return modified value
+    // .then((res)=>{
+    //     console.log(res);
+    // })
+    // .catch((err)=>{
+    //     console.log(err);
+    // });
 
 
 
