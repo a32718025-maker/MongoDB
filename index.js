@@ -24,20 +24,35 @@ const userSchema=new mongoose.Schema({
 });
 const user=mongoose.model("user",userSchema); //create model which is a class and user is a collection name ..so modelname is same as collection name
 
-user.insertMany ([
-    {name:"Tony",email:"tony@gmail.com",age:50},
-    {name:"Peter",email:"tony@gmail.com",age:30},
-    {name:"Bruce",email:"tony@gmail.com",age:47},
-]).then((res)=>{
-    console.log(res);
-});
-user.find({ age:{$gt:47}})  //not return promise ,return object query
-.then((res)=> {
-    console.log(res);
-})
-.catch((err)=>{
-    console.log(err);
+    user.updateOne({name:"Bruce"},{age:49})
+    .then((res)=>{
+        console.log(res);
+    })
+    .catch((err)=>{
+        console.log(err);
     });
+
+
+
+
+
+// user.find({ age:{$gt:47}})  //not return promise ,return object query
+// .then((res)=> {
+//     console.log(res);
+// })
+// .catch((err)=>{
+//     console.log(err);
+//     });
+
+// user.insertMany ([
+//     {nuame:"Tony",email:"tony@gmail.com",age:50},
+//     {name:"Peter",email:"tony@gmail.com",age:30},
+//     {name:"Bruce",email:"tony@gmail.com",age:47},
+// ]).then((res)=>{
+//     console.log(res);
+// });
+// 
+    
 // const user2=new user({  //object
 //     name:"anushka",      //created in memory but have to loadon node js
 //     email:"anushka@yahoo.in",
