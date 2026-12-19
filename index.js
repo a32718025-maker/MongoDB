@@ -21,4 +21,11 @@ const userSchema=new mongoose.Schema({
     email:String,
     age:Number,
 });
-const user=mongoose.model("user",userSchema);
+const user=mongoose.model("user",userSchema); //create model which is a class and user is a collection name ..so modelname is same as collection name
+
+const user1=new user({  //object
+    name:"anu",      //created in memory but have to loadon node js
+    email:"anu@yahoo.in",
+    age:20,
+});
+user1.save();  //return promise and save changes
