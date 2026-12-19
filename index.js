@@ -5,11 +5,12 @@ const mongoose = require('mongoose');
 // getting-started.js
 //const mongoose = require('mongoose');
 
-main()
+main()    //return promise
 .then(()=>{
     console.log("connection sucessfull");
 })
 .catch((err) => console.log(err));
+
 
 async function main() {
   await mongoose.connect('mongodb://127.0.0.1:27017/test');
@@ -23,9 +24,29 @@ const userSchema=new mongoose.Schema({
 });
 const user=mongoose.model("user",userSchema); //create model which is a class and user is a collection name ..so modelname is same as collection name
 
-const user1=new user({  //object
-    name:"anu",      //created in memory but have to loadon node js
-    email:"anu@yahoo.in",
-    age:20,
+user.insertMany ([
+    {name:"Tony",email:"tony@gmail.com",age:50},
+    {name:"Peter",email:"tony@gmail.com",age:30},
+    {name:"Bruce",email:"tony@gmail.com",age:47},
+]).then((res)=>{
+    console.log(res);
 });
-user1.save();  //return promise and save changes
+user.find({ age:{$gt:47}})  //not return promise ,return object query
+.then((res)=> {
+    console.log(res);
+})
+.catch((err)=>{
+    console.log(err);
+    });
+// const user2=new user({  //object
+//     name:"anushka",      //created in memory but have to loadon node js
+//     email:"anushka@yahoo.in",
+//     age:20,
+// });
+// user2.save()
+// .then((res)=>{
+//     console.log(res);
+// })
+// .catch((err)=>{
+//     console.log(err);
+// });
