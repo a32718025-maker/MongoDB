@@ -24,7 +24,7 @@ const userSchema=new mongoose.Schema({
 });
 const user=mongoose.model("user",userSchema); //create model which is a class and user is a collection name ..so modelname is same as collection name
 
-    user.updateOne({name:"Bruce"},{age:49})
+    user.updateMany({age:{$gt:48}},{age:55})
     .then((res)=>{
         console.log(res);
     })
