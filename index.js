@@ -24,7 +24,7 @@ const userSchema=new mongoose.Schema({
 });
 const user=mongoose.model("user",userSchema); //create model which is a class and user is a collection name ..so modelname is same as collection name
 
-  user.deleteOne({name:"bruce"}).then((res)=> {
+  user.deleteMany({age:45}).then((res)=> {
     console.log(res);
   });
 
@@ -33,7 +33,7 @@ const user=mongoose.model("user",userSchema); //create model which is a class an
 
 
     // user.findOneAndUpdate({name:"Bruce"},{age:35},{new:true}) //new :true is wriiten that it return modified value
-    // .then((res)=>{
+    // .then((res)=>{              
     //     console.log(res);
     // })
     // .catch((err)=>{
@@ -45,7 +45,7 @@ const user=mongoose.model("user",userSchema); //create model which is a class an
 
 
 // user.find({ age:{$gt:47}})  //not return promise ,return object query
-// .then((res)=> {
+// .then((res)=> {          
 //     console.log(res);
 // })
 // .catch((err)=>{
