@@ -24,7 +24,8 @@ const userSchema=new mongoose.Schema({
 });
 const user=mongoose.model("user",userSchema); //create model which is a class and user is a collection name ..so modelname is same as collection name
 
-  user.deleteMany({age:45}).then((res)=> {
+  user.findByIdAndDelete("6b267169fe862afa59191663").then((res)=> { //delete and return what is deleted
+
     console.log(res);
   });
 
